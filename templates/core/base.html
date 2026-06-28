@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texnikum.uz | O'zbekiston texnikumlari platformasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #1a1a2e;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Asosiy kontent */
+        .main-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Karta - oq */
+        .card-white {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e8ecf1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .card-white:hover {
+            box-shadow: 0 8px 30px rgba(26, 35, 126, 0.10);
+            transform: translateY(-4px);
+            border-color: #1a237e;
+        }
+
+        /* Navbar - to'q ko'k */
+        .navbar-dark {
+            background: #0d1445;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-dark a {
+            color: #b0b8d4;
+        }
+        .navbar-dark a:hover {
+            color: #ffffff;
+        }
+
+        /* Tugmalar - to'q ko'k */
+        .btn-primary {
+            background: #0d1445;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1a237e;
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(13, 20, 69, 0.30);
+        }
+
+        .btn-outline-primary {
+            border: 1.5px solid #0d1445;
+            color: #0d1445;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: #0d1445;
+            color: #ffffff;
+            transform: scale(1.02);
+        }
+
+        .btn-white {
+            background: #ffffff;
+            color: #0d1445;
+            transition: all 0.3s ease;
+            border: 1.5px solid #0d1445;
+        }
+
+        .btn-white:hover {
+            background: #0d1445;
+            color: #ffffff;
+            transform: scale(1.02);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f4f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d1445;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1a237e;
+        }
+
+        /* Statistikalar */
+        .stat-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #e8ecf1;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 8px 30px rgba(13, 20, 69, 0.08);
+            transform: translateY(-4px);
+            border-color: #0d1445;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon.primary {
+            background: #e8eaf6;
+            color: #0d1445;
+        }
+        .stat-icon.green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .stat-icon.purple {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        .stat-icon.orange {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0d1445;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-change.up {
+            color: #2e7d32;
+        }
+        .stat-change.down {
+            color: #c62828;
+        }
+
+        /* Kasb kartasi */
+        .skill-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e8ecf1;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            box-shadow: 0 8px 30px rgba(13, 20, 69, 0.10);
+            transform: translateY(-4px);
+            border-color: #0d1445;
+        }
+
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 24px;
+        }
+
+        .skill-icon.primary {
+            background: #e8eaf6;
+            color: #0d1445;
+        }
+        .skill-icon.green {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .skill-icon.purple {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        .skill-icon.orange {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .skill-icon.pink {
+            background: #fce4ec;
+            color: #c62828;
+        }
+        .skill-icon.cyan {
+            background: #e0f7fa;
+            color: #00695c;
+        }
+
+        .skill-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0d1445;
+        }
+
+        .skill-category {
+            font-size: 12px;
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        /* Texnikum kartasi */
+        .college-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e8ecf1;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: start;
+            gap: 16px;
+        }
+
+        .college-card:hover {
+            box-shadow: 0 8px 30px rgba(13, 20, 69, 0.10);
+            transform: translateY(-4px);
+            border-color: #0d1445;
+        }
+
+        .college-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #0d1445;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Hero - to'q ko'k gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, #0a0f2e 0%, #0d1445 40%, #1a237e 100%);
+            border-radius: 20px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+
+        .hero-gradient::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 50%;
+        }
+
+        /* Matn ranglari */
+        .text-primary {
+            color: #0d1445;
+        }
+        .text-secondary {
+            color: #1a237e;
+        }
+
+        .border-primary {
+            border-color: #0d1445;
+        }
+        .bg-primary-light {
+            background: #e8eaf6;
+        }
+
+        /* Footer */
+        .footer-dark {
+            background: #0a0f2e;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar-dark fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="/" class="text-2xl font-bold text-white">
+                    <i class="fas fa-graduation-cap text-blue-400 mr-2"></i> Texnikum.uz
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/" class="text-gray-400 hover:text-white transition font-medium">Bosh sahifa</a>
+                    <a href="/works/" class="text-gray-400 hover:text-white transition font-medium">Ishlar</a>
+                    
+                    {% if user.is_authenticated %}
+                        {% if user.student %}
+                            <a href="/add-work/" class="btn-primary px-5 py-2 rounded-xl font-semibold">
+                                <i class="fas fa-upload mr-1"></i> Ish yuklash
+                            </a>
+                            <a href="/my-works/" class="text-gray-400 hover:text-white transition font-medium">Mening ishlarim</a>
+                        {% endif %}
+                        <div class="relative group">
+                            <button class="flex items-center space-x-2 text-gray-400 hover:text-white transition font-medium">
+                                <i class="fas fa-user-circle text-2xl text-blue-400"></i>
+                                <span>{{ user.get_full_name|default:user.username }}</span>
+                                <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg hidden group-hover:block border border-gray-100">
+                                <a href="#" class="block px-4 py-3 hover:bg-gray-50 transition text-gray-700">Profil</a>
+                                <a href="/logout" class="block px-4 py-3 hover:bg-gray-50 transition text-red-600">Chiqish</a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="/login/" class="btn-outline-primary px-5 py-2 rounded-xl font-semibold" style="border-color: #ffffff; color: #ffffff;">Kirish</a>
+                        <div class="relative group">
+                            <button class="btn-primary px-5 py-2 rounded-xl font-semibold" style="background: #ffffff; color: #0d1445;">Ro'yxatdan o'tish</button>
+                            <div class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg hidden group-hover:block border border-gray-100">
+                                <a href="/student/register/" class="block px-4 py-3 hover:bg-gray-50 transition text-gray-700">
+                                    <i class="fas fa-user-graduate text-blue-600 mr-2"></i> O'quvchi sifatida
+                                </a>
+                                <a href="/employer/register/" class="block px-4 py-3 hover:bg-gray-50 transition text-gray-700">
+                                    <i class="fas fa-building text-blue-600 mr-2"></i> Ish beruvchi sifatida
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="max-w-7xl mx-auto px-4 mt-24 relative z-10">
+            {% for message in messages %}
+                <div class="px-6 py-4 rounded-xl shadow-sm {% if message.tags == 'success' %}bg-green-50 border-l-4 border-green-400 text-green-700{% elif message.tags == 'error' %}bg-red-50 border-l-4 border-red-400 text-red-700{% else %}bg-blue-50 border-l-4 border-blue-400 text-blue-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Content -->
+    <div class="main-content max-w-7xl mx-auto px-4 pt-24 pb-12">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-dark py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div>
+                    <h3 class="text-xl font-bold text-white">
+                        <i class="fas fa-graduation-cap text-blue-400 mr-2"></i> Texnikum.uz
+                    </h3>
+                    <p class="text-gray-400 text-sm mt-3">O'zbekiston texnikumlari uchun zamonaviy platforma</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white/70 mb-4">Kasblar</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li class="hover:text-white transition">Avtomobil sohasi</li>
+                        <li class="hover:text-white transition">Qurilish sohasi</li>
+                        <li class="hover:text-white transition">AKT sohasi</li>
+                        <li class="hover:text-white transition">Xizmat ko'rsatish</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white/70 mb-4">Havolalar</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Yordam</a></li>
+                        <li><a href="#" class="hover:text-white transition">Aloqa</a></li>
+                        <li><a href="#" class="hover:text-white transition">Qoidalar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white/70 mb-4">Aloqa</h4>
+                    <ul class="text-gray-400 text-sm space-y-3">
+                        <li><i class="fas fa-phone text-blue-400 mr-3"></i> +998 71 123 45 67</li>
+                        <li><i class="fas fa-envelope text-blue-400 mr-3"></i> info@texnikum.uz</li>
+                        <li><i class="fas fa-map-marker-alt text-blue-400 mr-3"></i> Toshkent, O'zbekiston</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

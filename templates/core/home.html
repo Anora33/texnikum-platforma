@@ -1,0 +1,160 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero qismi -->
+<div class="hero-gradient text-white">
+    <div class="relative">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+                    Texnikum.uz
+                </h1>
+                <p class="text-lg text-blue-200 mb-6">
+                    O'zbekiston texnikumlari o'quvchilari va ish beruvchilari uchun 
+                    <span class="text-yellow-300 font-semibold">zamonaviy platforma</span>
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="/student/register/" class="bg-white text-[#0d1445] px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition inline-flex items-center shadow-lg">
+                        <i class="fas fa-user-graduate mr-2"></i> O'quvchi sifatida
+                    </a>
+                    <a href="/employer/register/" class="border-2 border-white text-white px-6 py-3 rounded-xl font-semibold hover:bg-white hover:text-[#0d1445] transition inline-flex items-center">
+                        <i class="fas fa-building mr-2"></i> Ish beruvchi sifatida
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-8 md:mt-0 text-center">
+                <i class="fas fa-graduation-cap text-8xl opacity-10"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistikalar -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+    <div class="stat-card">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="stat-number">{{ kasb_soni }}</div>
+                <div class="stat-label">📚 Kasblar</div>
+            </div>
+            <div class="stat-icon primary">
+                <i class="fas fa-tools"></i>
+            </div>
+        </div>
+        <div class="mt-2">
+            <span class="stat-change up"><i class="fas fa-arrow-up mr-1"></i> +12%</span>
+            <span class="text-gray-400 text-sm ml-1">o'tgan oyga</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="stat-number">{{ texnikum_soni }}</div>
+                <div class="stat-label">🏫 Texnikumlar</div>
+            </div>
+            <div class="stat-icon green">
+                <i class="fas fa-building"></i>
+            </div>
+        </div>
+        <div class="mt-2">
+            <span class="stat-change up"><i class="fas fa-arrow-up mr-1"></i> +8%</span>
+            <span class="text-gray-400 text-sm ml-1">o'tgan oyga</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="stat-number">0</div>
+                <div class="stat-label">👨‍🎓 O'quvchilar</div>
+            </div>
+            <div class="stat-icon purple">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+        </div>
+        <div class="mt-2">
+            <span class="stat-change up"><i class="fas fa-arrow-up mr-1"></i> +5%</span>
+            <span class="text-gray-400 text-sm ml-1">o'tgan oyga</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="stat-number">0</div>
+                <div class="stat-label">🏢 Ish beruvchilar</div>
+            </div>
+            <div class="stat-icon orange">
+                <i class="fas fa-briefcase"></i>
+            </div>
+        </div>
+        <div class="mt-2">
+            <span class="stat-change up"><i class="fas fa-arrow-up mr-1"></i> +3%</span>
+            <span class="text-gray-400 text-sm ml-1">o'tgan oyga</span>
+        </div>
+    </div>
+</div>
+
+<!-- Kasblar -->
+<div class="mt-16">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-2xl font-bold text-[#0d1445]">🔥 Kasblar</h2>
+            <p class="text-gray-500 text-sm">Texnikumlarda o'qitiladigan eng mashhur kasblar</p>
+        </div>
+        <a href="#" class="text-[#0d1445] hover:text-[#1a237e] text-sm font-medium">
+            Hammasini ko'rish <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+    </div>
+    
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {% for kasb in kasblar %}
+        <div class="skill-card">
+            <div class="skill-icon 
+                {% cycle 'primary' 'green' 'purple' 'orange' 'pink' 'cyan' as color %}">
+                <i class="fas fa-{% if "Avtomobil" in kasb.nomi or "avto" in kasb.kategoriya %}car{% elif "Elektrik" in kasb.nomi %}bolt{% elif "Qurilish" in kasb.nomi or "qurilish" in kasb.kategoriya %}hard-hat{% elif "Dasturchi" in kasb.nomi or "Web" in kasb.nomi %}code{% elif "Tarmoq" in kasb.nomi or "Kiber" in kasb.nomi %}network-wired{% elif "Payvand" in kasb.nomi %}fire{% elif "Tokar" in kasb.nomi or "Frezer" in kasb.nomi or "Mexanik" in kasb.nomi %}industry{% elif "Sartarosh" in kasb.nomi %}cut{% elif "Pazanda" in kasb.nomi or "Qandolatchi" in kasb.nomi %}utensils{% elif "Tikuvchi" in kasb.nomi %}tshirt{% elif "Nonvoy" in kasb.nomi %}bread-slice{% elif "Traktorchi" in kasb.nomi or "Kombaynchi" in kasb.nomi or "Agronom" in kasb.nomi %}tractor{% elif "Go'zallik" in kasb.nomi or "terapiya" in kasb.nomi %}spa{% elif "Santexnik" in kasb.nomi %}wrench{% elif "Suvoqchi" in kasb.nomi or "Plitkachi" in kasb.nomi or "G'isht" in kasb.nomi %}hammer{% elif "Rassom" in kasb.nomi %}paint-roller{% elif "Konditsionerchi" in kasb.nomi %}snowflake{% else %}tools{% endif %}"></i>
+            </div>
+            <div class="skill-name">{{ kasb.nomi }}</div>
+            <div class="skill-category">{{ kasb.get_kategoriya_display }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Texnikumlar -->
+<div class="mt-16">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-2xl font-bold text-[#0d1445]">🏫 Texnikumlar</h2>
+            <p class="text-gray-500 text-sm">O'zbekistonning eng yaxshi texnikumlari</p>
+        </div>
+        <a href="#" class="text-[#0d1445] hover:text-[#1a237e] text-sm font-medium">
+            Hammasini ko'rish <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for texnikum in texnikumlar|slice:":9" %}
+        <div class="college-card">
+            <div class="college-number">{{ forloop.counter }}</div>
+            <div>
+                <h3 class="font-semibold text-[#0d1445]">{{ texnikum.nomi }}</h3>
+                <p class="text-gray-500 text-sm flex items-center gap-1">
+                    <i class="fas fa-map-marker-alt text-[#0d1445] text-xs"></i> {{ texnikum.manzili|truncatechars:35 }}
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="mt-16 bg-[#0d1445] rounded-2xl p-8 text-center text-white">
+    <h2 class="text-3xl font-bold mb-3">🚀 Kasbingizni namoyish qilishga tayyormisiz?</h2>
+    <p class="text-blue-200 mb-6">Hoziroq ro'yxatdan o'ting va o'z mahoratingizni dunyoga ko'rsating!</p>
+    <a href="/student/register/" class="inline-block bg-white text-[#0d1445] px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition shadow-lg">
+        Boshlash <i class="fas fa-arrow-right ml-2"></i>
+    </a>
+</div>
+
+{% endblock %}
